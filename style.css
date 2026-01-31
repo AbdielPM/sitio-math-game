@@ -23,6 +23,20 @@ body {
   background-attachment: fixed;
   color: var(--blanco);
   overflow-x: hidden;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+    background-size: cover;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 13px;
+  }
 }
 
 #rainbow-overlay {
@@ -145,12 +159,53 @@ body {
 
 .hero img {
   max-width: 680px;
+  width: 90%;
   margin-bottom: 2rem;
 }
 
 .hero h1 {
   font-size: 3rem;
   margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 2rem 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: center;
+  }
+
+  .cta {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero img {
+    max-width: 300px;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+  }
 }
 
 .cta {
@@ -164,6 +219,7 @@ body {
   cursor: pointer;
   box-shadow: 0 8px 0 #d4a800;
   transition: transform 0.2s ease;
+  min-width: 150px;
 }
 
 .cta:hover {
@@ -173,6 +229,7 @@ body {
 
 .hero-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   justify-content: center;
 }
@@ -206,12 +263,44 @@ section {
   padding: 4rem 8%;
 }
 
+@media (max-width: 1024px) {
+  section {
+    padding: 3rem 5%;
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    min-height: auto;
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 1.5rem 1rem;
+  }
+}
+
 .double-feature {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
   max-width: 1400px;
   width: 100%;
+}
+
+@media (max-width: 768px) {
+  .double-feature {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .double-feature {
+    gap: 1.5rem;
+  }
 }
 
 .double-feature .feature {
@@ -259,6 +348,19 @@ section {
   max-width: 400px;
 }
 
+@media (max-width: 768px) {
+  .feature.vertical img {
+    max-width: 300px;
+    width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .feature.vertical img {
+    max-width: 200px;
+  }
+}
+
 .feature.vertical p {
   margin-top: 0;
 }
@@ -268,6 +370,20 @@ section {
   background: linear-gradient(90deg, var(--turquesa), var(--amarillo), var(--naranja));
   margin: 2rem 0;
   width: 100%;
+}
+
+@media (max-width: 768px) {
+  .section-divider {
+    height: 3px;
+    margin: 1.5rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-divider {
+    height: 2px;
+    margin: 1rem 0;
+  }
 }
 
 .feature {
@@ -282,6 +398,29 @@ section {
   transform: translateY(80px);
   transition: all 0.8s ease;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .feature {
+    gap: 2rem;
+    padding: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .feature {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2rem;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .feature {
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+  }
 }
 
 .feature.visible {
@@ -323,6 +462,28 @@ section {
   line-height: 1.6;
 }
 
+@media (max-width: 768px) {
+  .feature h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .feature p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 480px) {
+  .feature h2 {
+    font-size: 1.5rem;
+  }
+
+  .feature p {
+    font-size: 0.95rem;
+  }
+}
+
 /* ALTERNAR IMAGEN */
 .reverse {
   direction: rtl;
@@ -339,6 +500,20 @@ footer {
   font-size: 0.9rem;
 }
 
+@media (max-width: 768px) {
+  footer {
+    padding: 1.5rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  footer {
+    padding: 1rem;
+    font-size: 0.8rem;
+  }
+}
+
 @media (max-width: 900px) {
   .feature {
     grid-template-columns: 1fr;
@@ -346,6 +521,28 @@ footer {
 
   .hero h1 {
     font-size: 2.2rem;
+  }
+}
+
+/* Media queries adicionales para optimizar en más tamaños */
+@media (max-width: 1024px) and (max-height: 600px) {
+  .hero {
+    min-height: 80vh;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero {
+    height: auto;
+    padding: 1rem;
+  }
+
+  .hero h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-buttons {
+    gap: 0.5rem;
   }
 }
 
@@ -501,6 +698,39 @@ footer {
   border-top-color: var(--azul-sec);
 }
 
+@media (max-width: 768px) {
+  .floating-download-container {
+    bottom: 1rem;
+    left: 1rem;
+  }
+
+  .floating-download-btn {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-download-container {
+    bottom: 0.8rem;
+    left: 0.8rem;
+  }
+
+  .floating-download-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 1.2rem;
+  }
+
+  .tooltip {
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+    bottom: 70px;
+    white-space: normal;
+    max-width: 200px;
+  }
+}
+
 /* Download links */
 .download-links {
   display: flex;
@@ -519,10 +749,31 @@ footer {
   transition: background-color 0.3s ease;
   box-shadow: 0 8px 0 #137878;
   text-align: center;
+  font-size: 1rem;
 }
 
 .download-link:hover {
   background-color: #0fb6b6;
+}
+
+@media (max-width: 768px) {
+  .download-links {
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+
+  .download-link {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .download-link {
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 0 #137878;
+  }
 }
 
 /* CONTROLES DE MÚSICA */
@@ -661,6 +912,8 @@ footer {
     right: 10px;
     padding: 10px 12px;
     gap: 10px;
+    flex-wrap: wrap;
+    max-width: 90vw;
   }
 
   .control-btn {
@@ -680,5 +933,27 @@ footer {
   .volume-icon {
     width: 18px;
     height: 18px;
+  }
+
+  .volume-container {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .music-controls {
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .volume-container {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .volume-slider {
+    width: 60px;
   }
 }
