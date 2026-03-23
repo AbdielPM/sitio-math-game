@@ -226,6 +226,45 @@
     <img class="modal-content" id="modal-img">
   </div>
 
+  <div id="modal-instrucciones" class="modal">
+    <span class="close" id="close-instrucciones">&times;</span>
+
+    <div class="modal-content instrucciones-container">
+
+      <h2>¿Cómo instalar?</h2>
+
+      <div class="pasos">
+
+        <div class="paso">
+          <div class="img-container">
+            <img src="imagenes/Paso1.png" alt="Descargar">
+          </div>
+          <p>Descarga el archivo .rar</p>
+        </div>
+
+        <div class="paso">
+          <div class="img-container">
+            <img src="imagenes/Paso2.png" alt="Extraer">
+          </div>
+          <p>Extrae el contenido</p>
+        </div>
+
+        <div class="paso">
+          <div class="img-container">
+            <img src="imagenes/Paso3.png" alt="Ejecutar">
+          </div>
+          <p>Ejecuta el archivo .exe</p>
+        </div>
+
+      </div>
+
+      <button id="btn-descargar-final" class="cta secondary">
+        Descargar
+      </button>
+
+    </div>
+  </div>
+
   <script>
     const features = document.querySelectorAll('.feature');
     // Observer for download button visibility
@@ -338,13 +377,42 @@
       });
     }
 
-    if (windowsPortableDownload) {
+    /*if (windowsPortableDownload) {
       windowsPortableDownload.addEventListener('click', (e) => {
         e.preventDefault();
         // Cambia la ruta según dónde tengas los archivos
         downloadFile('descargas/MathGame_PC.rar');
       });
+    }*/
+
+    const modalInstrucciones = document.getElementById('modal-instrucciones');
+    const closeInstrucciones = document.getElementById('close-instrucciones');
+    const btnDescargarFinal = document.getElementById('btn-descargar-final');
+
+    if (windowsPortableDownload) {
+      windowsPortableDownload.addEventListener('click', (e) => {
+        e.preventDefault();
+        modalInstrucciones.classList.add('show');
+      });
     }
+
+    // Cerrar modal
+    closeInstrucciones.addEventListener('click', () => {
+      modalInstrucciones.classList.remove('show');
+    });
+
+    // Cerrar haciendo click afuera
+    modalInstrucciones.addEventListener('click', (e) => {
+      if (e.target === modalInstrucciones) {
+        modalInstrucciones.classList.remove('show');
+      }
+    });
+
+    // Descargar después de leer instrucciones
+    btnDescargarFinal.addEventListener('click', () => {
+      downloadFile('descargas/MathGame_PC.rar');
+      modalInstrucciones.classList.remove('show');
+    });
 
     if (androidDownload) {
       androidDownload.addEventListener('click', (e) => {
@@ -425,7 +493,7 @@
     const modalImg = document.getElementById('modal-img');
     const closeBtn = document.querySelector('.close');
 
-    document.querySelectorAll('.feature img').forEach(img => {
+    document.querySelectorAll('.feature img, .paso img').forEach(img => {
       img.addEventListener('click', function () {
         modal.classList.add('show');
         modalImg.src = this.src;
